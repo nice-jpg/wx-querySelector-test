@@ -74,6 +74,20 @@ Page({
       content,
     });
   },
+  inboundQury() {
+    const query = this.createSelectorQuery();
+    query.select(".nice-card >>> #box-text").boundingClientRect((res) => {
+      console.log(`.home-card >>> #box-text query result: ${res}`);
+    });
+    query.exec();
+  },
+  outboundQury() {
+    const query = this.createSelectorQuery();
+    query.select(".home-card >>> #box-text").boundingClientRect((res) => {
+      console.log(`.card-box >>> #box-text query result: ${res}`);
+    });
+    query.exec();
+  },
   goRelease() {
     wx.navigateTo({
       url: '/pages/release/index',
